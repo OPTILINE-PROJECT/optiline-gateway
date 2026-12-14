@@ -1,8 +1,8 @@
-import orange from "@/assets/partners/orange-full.svg.asset.json";
-import cloudtalk from "@/assets/partners/cloudtalk-full.svg.asset.json";
-import aircall from "@/assets/partners/aircall-full.svg.asset.json";
-import ringover from "@/assets/partners/ringover-full.svg.asset.json";
-import kavkom from "@/assets/partners/kavkom-full.svg.asset.json";
+const orange = { url: "/logos/orange-full.svg" };
+const cloudtalk = { url: "/logos/cloudtalk-full.svg" };
+const aircall = { url: "/logos/aircall-full.svg" };
+const ringover = { url: "/logos/ringover-full.svg" };
+const kavkom = { url: "/logos/kavkom-full.svg" };
 
 export type EcosystemBrand = {
   name: string;

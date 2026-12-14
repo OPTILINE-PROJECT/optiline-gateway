@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contactCenterReferences, countryNames, crmErpReferences, telecomOperators } from "./tech-ecosystem";
 
@@ -23,9 +24,9 @@ describe("technology ecosystem register", () => {
     expect([...official].sort()).toEqual(["Aircall", "CloudTalk", "Orange Business", "Ringover"]);
   });
 
-  it("gives every reference a logo, a known country and an https link", () => {
+  it("gives every reference a logo file served by the site itself, a known country and an https link", () => {
     for (const b of all) {
-      expect(b.logo, b.name).toMatch(/^\//);
+      expect(existsSync(`public${b.logo}`), `${b.name} logo file`).toBe(true);
       expect(countryNames[b.country], b.name).toBeTruthy();
       expect(b.website, b.name).toMatch(/^https:\/\//);
     }

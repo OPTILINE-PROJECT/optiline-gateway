@@ -1,15 +1,9 @@
 // Central register of the technology ecosystem shown on the homepage banners.
 // One entry per reference: edit names, countries, links and partnership status here.
 
-const pointers = import.meta.glob<{ url: string }>("../assets/{ecosystem,partners}/*.asset.json", {
-  eager: true,
-  import: "default",
-});
-
+/** Logos are plain files in public/logos so they load on every host the site is deployed to. */
 function asset(path: string): string {
-  const pointer = pointers[`../assets/${path}.asset.json`];
-  if (!pointer) throw new Error(`Missing ecosystem logo: ${path}`);
-  return pointer.url;
+  return `/logos/${path.slice(path.indexOf("/") + 1)}`;
 }
 
 export type TechCategory = "telecom" | "crm-erp" | "contact-center";
