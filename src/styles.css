@@ -234,3 +234,66 @@
 @media (max-width: 639px) {
   .lead-form input, .lead-form select, .lead-form textarea { font-size: 16px; }
 }
+
+/* Technology ecosystem: infinite logo banners, reveal on scroll, floating icons. */
+@keyframes eco-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes eco-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.eco-marquee {
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.eco-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.eco-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Only runs after an explicit start, so it also wins over the reduced-motion reset. */
+.eco-marquee[data-playing="true"] .eco-track {
+  animation: eco-marquee 170s linear infinite;
+  animation-duration: 170s !important;
+  animation-iteration-count: infinite !important;
+}
+
+.eco-marquee[data-reverse="true"] .eco-track {
+  animation-direction: reverse;
+}
+
+.eco-marquee:hover .eco-track,
+.eco-marquee:focus-within .eco-track {
+  animation-play-state: paused;
+}
+
+.eco-float {
+  animation: eco-float 3.2s ease-in-out infinite;
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-brand),
+    transform 0.7s var(--ease-brand);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(22px);
+}

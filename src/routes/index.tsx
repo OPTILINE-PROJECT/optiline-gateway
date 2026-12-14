@@ -3,6 +3,7 @@ import { PhotoBanner, PhotoDuo } from "@/components/PhotoGallery";
 import heroEuro from "@/assets/hero-euro.jpg";
 import worldNetworkMap from "@/assets/world-network-map.jpg";
 import { PartnerEcosystem } from "@/components/PartnerEcosystem";
+import { TechEcosystem } from "@/components/TechEcosystem";
 import { useLanguage } from "@/i18n/language";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -397,6 +398,7 @@ function Index() {
         </section>
 
         <PartnerEcosystem />
+        <TechEcosystem />
 
         <PhotoBanner k="teamMeeting" caption="Your dedicated team, managed locally" />
         {/* WHY OPTILINE */}

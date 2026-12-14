@@ -1,11 +1,6 @@
 import { BadgeCheck } from "lucide-react";
 import { SectionHeading } from "@/components/blocks";
-import {
-  contactCenterPlatforms,
-  crmErpPlatforms,
-  strategicPartners,
-  type EcosystemBrand,
-} from "@/lib/ecosystem";
+import { strategicPartners, type EcosystemBrand } from "@/lib/ecosystem";
 
 function BrandLogo({ brand, large = false }: { brand: EcosystemBrand; large?: boolean }) {
   return (
@@ -27,37 +22,10 @@ function BrandLogo({ brand, large = false }: { brand: EcosystemBrand; large?: bo
   );
 }
 
-function PlatformGrid({ title, intro, brands }: { title: string; intro: string; brands: EcosystemBrand[] }) {
-  return (
-    <div className="mt-12">
-      <h3 className="text-[19px] font-bold tracking-tight text-foreground">{title}</h3>
-      <p className="mt-1.5 max-w-3xl text-[14px] leading-relaxed text-muted-foreground">{intro}</p>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {brands.map((b) => (
-          <li
-            key={b.name}
-            className="flex min-w-0 flex-col rounded-xl border border-line bg-card p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-elevate"
-          >
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-              <BrandLogo brand={b} />
-              <div className="min-w-0">
-                <p data-no-translate className="text-[14.5px] font-bold leading-tight tracking-tight text-foreground">
-                  {b.name}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">{b.description}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Homepage block: confirmed strategic partners first, then the tools teams operate in. */
+/** Homepage block: confirmed strategic partners. The wider ecosystem lives in TechEcosystem. */
 export function PartnerEcosystem() {
   return (
-    <section className="border-t border-border py-10 md:py-14">
+    <section className="border-t border-border pb-10 pt-10 md:pt-14">
       <SectionHeading
         eyebrow="Strategic partnerships"
         title="Strategic Partnerships with Leading Global Operators"
@@ -87,19 +55,8 @@ export function PartnerEcosystem() {
         ))}
       </ul>
 
-      <PlatformGrid
-        title="Top 10 CRM & ERP platforms"
-        intro="Your team works directly in your business tools. These are the CRM and ERP platforms most widely used worldwide."
-        brands={crmErpPlatforms}
-      />
-      <PlatformGrid
-        title="Top 10 contact-center software platforms"
-        intro="Our agents can operate on the leading contact-center solutions used around the world."
-        brands={contactCenterPlatforms}
-      />
-
       <p className="mt-6 text-[12px] leading-relaxed text-muted-foreground">
-        All logos and trademarks belong to their respective owners. CRM, ERP and contact-center platforms are listed as tools our teams can work in.
+        All logos and trademarks belong to their respective owners.
       </p>
     </section>
   );
