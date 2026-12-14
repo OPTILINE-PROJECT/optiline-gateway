@@ -236,12 +236,6 @@
 }
 
 /* Technology ecosystem: infinite logo banners, reveal on scroll, floating icons. */
-@keyframes eco-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes eco-float {
   0%,
   100% {
@@ -265,22 +259,6 @@
 .eco-track {
   display: flex;
   width: max-content;
-}
-
-/* Only runs after an explicit start, so it also wins over the reduced-motion reset. */
-.eco-marquee[data-playing="true"] .eco-track {
-  animation: eco-marquee 170s linear infinite;
-  animation-duration: 170s !important;
-  animation-iteration-count: infinite !important;
-}
-
-.eco-marquee[data-reverse="true"] .eco-track {
-  animation-direction: reverse;
-}
-
-.eco-marquee:hover .eco-track,
-.eco-marquee:focus-within .eco-track {
-  animation-play-state: paused;
 }
 
 .eco-float {

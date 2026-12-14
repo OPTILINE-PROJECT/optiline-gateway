@@ -4,6 +4,8 @@ import {
   BadgeCheck,
   BarChart3,
   Bot,
+  ChevronLeft,
+  ChevronRight,
   Globe2,
   Headphones,
   Pause,
@@ -144,34 +146,124 @@ function BrandCard({ brand, hidden }: { brand: TechReference; hidden: boolean })
   );
 }
 
+const controlClass =
+  "inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-card text-foreground shadow-sm transition-colors hover:border-blue/50";
+
 /** Reusable infinite logo banner. Edit its references in src/lib/tech-ecosystem.ts. */
 export function LogoMarquee({
   title,
   subtitle,
   brands,
-  reverse = false,
   playing,
+  onTogglePlaying,
 }: {
   title: string;
   subtitle: string;
   brands: TechReference[];
-  reverse?: boolean;
   playing: boolean;
+  onTogglePlaying: () => void;
 }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
+  const held = useRef(false); // pointer or keyboard focus is on the banner
+  const nudge = useRef(0); // pixels still to travel after a previous/next press
+  const releaseTimer = useRef<number | undefined>(undefined);
+
+  // The banner advances by scrolling, so swiping, the arrows and the automatic
+  // movement all act on the same position and never fight each other.
+  useEffect(() => {
+    let last = performance.now();
+    let carry = 0;
+    let frame = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      const el = viewport.current;
+      const track = el?.firstElementChild;
+      if (el && track) {
+        const half = track.scrollWidth / 2;
+        let delta = 0;
+        if (nudge.current !== 0) {
+          delta = Math.sign(nudge.current) * Math.min(Math.abs(nudge.current), dt * 1.4);
+          nudge.current -= delta;
+        } else if (playingRef.current && !held.current) {
+          delta = dt * 0.04;
+        }
+        carry += delta;
+        const whole = Math.trunc(carry);
+        if (whole !== 0 && half > 0) {
+          carry -= whole;
+          let x = el.scrollLeft + whole;
+          if (x >= half) x -= half;
+          if (x < 0) x += half;
+          el.scrollLeft = x;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(releaseTimer.current);
+    };
+  }, []);
+
+  const hold = () => {
+    window.clearTimeout(releaseTimer.current);
+    held.current = true;
+  };
+  const release = (delay = 0) => {
+    window.clearTimeout(releaseTimer.current);
+    releaseTimer.current = window.setTimeout(() => {
+      held.current = false;
+    }, delay);
+  };
+  const step = (direction: 1 | -1) => {
+    const width = viewport.current?.clientWidth ?? 640;
+    nudge.current += direction * Math.max(160, Math.round(width * 0.7));
+  };
+
   return (
     <Reveal className="mt-12">
-      <h3 className="text-balance text-[clamp(1.2rem,2.4vw,1.5rem)] font-bold tracking-tight text-foreground">
-        {title}
-      </h3>
-      <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">{subtitle}</p>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0">
+          <h3 className="text-balance text-[clamp(1.2rem,2.4vw,1.5rem)] font-bold tracking-tight text-foreground">
+            {title}
+          </h3>
+          <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">{subtitle}</p>
+        </div>
+        <div dir="ltr" className="flex gap-2" data-testid="eco-controls">
+          <button type="button" aria-label="Previous logos" onClick={() => step(-1)} className={controlClass}>
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+          <button
+            type="button"
+            aria-label={playing ? "Pause banners" : "Play banners"}
+            onClick={onTogglePlaying}
+            className={controlClass}
+          >
+            {playing ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
+          </button>
+          <button type="button" aria-label="Next logos" onClick={() => step(1)} className={controlClass}>
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+        </div>
+      </div>
       <div
+        ref={viewport}
         dir="ltr"
         role="region"
         aria-label={title}
         tabIndex={0}
         data-playing={playing}
-        data-reverse={reverse}
         data-testid="eco-marquee"
+        onMouseEnter={hold}
+        onMouseLeave={() => release()}
+        onFocus={hold}
+        onBlur={() => release()}
+        onTouchStart={hold}
+        onTouchEnd={() => release(2500)}
         className="eco-marquee -mx-6 mt-4 px-6 py-4"
       >
         <div className="eco-track">
@@ -204,6 +296,7 @@ export function TechEcosystem() {
   useEffect(() => {
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
+  const toggle = () => setPlaying((p) => !p);
 
   return (
     <section className="section-wash-blue py-12 md:py-16" data-testid="tech-ecosystem">
@@ -227,35 +320,27 @@ export function TechEcosystem() {
         </div>
       </Reveal>
 
-      <div className="mt-8 flex justify-end">
-        <button
-          type="button"
-          onClick={() => setPlaying((p) => !p)}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-blue/50"
-        >
-          {playing ? <Pause className="size-4 shrink-0" aria-hidden /> : <Play className="size-4 shrink-0" aria-hidden />}
-          {playing ? "Pause banners" : "Play banners"}
-        </button>
-      </div>
-
-      <div className="-mt-8">
+      <div>
         <LogoMarquee
           title="The world's major telecommunication infrastructures"
           subtitle="International connectivity at the service of your communications."
           brands={telecomOperators}
           playing={playing}
+          onTogglePlaying={toggle}
         />
         <LogoMarquee
           title="The world's leading business management and customer relationship solutions"
           subtitle="Your business tools, our technology expertise."
           brands={crmErpReferences}
           playing={playing}
+          onTogglePlaying={toggle}
         />
         <LogoMarquee
           title="International contact-center management technologies"
           subtitle="Omnichannel solutions for a high-performing customer experience."
           brands={contactCenterReferences}
           playing={playing}
+          onTogglePlaying={toggle}
         />
       </div>
 
