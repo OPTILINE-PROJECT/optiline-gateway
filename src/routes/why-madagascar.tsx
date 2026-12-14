@@ -1,3 +1,4 @@
+import { BadgeCheck, CheckCircle2 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PhotoGallery, PhotoBanner } from "@/components/PhotoGallery";
 import worldNetworkMap from "@/assets/globe-europe.jpg";
@@ -132,7 +133,12 @@ function WhyMadagascarPage() {
               <thead>
                 <tr className="bg-navy text-navy-foreground">
                   <th className="px-4 py-3.5 font-semibold">Criterion</th>
-                  <th className="px-4 py-3.5 font-semibold">Madagascar</th>
+                  <th className="bg-accent px-4 py-3.5 font-bold text-accent-foreground">
+                    <span className="flex items-center gap-2">
+                      <BadgeCheck className="size-5 shrink-0" aria-hidden />
+                      Madagascar
+                    </span>
+                  </th>
                   <th className="px-4 py-3.5 font-semibold">India</th>
                   <th className="px-4 py-3.5 font-semibold">Philippines</th>
                   <th className="px-4 py-3.5 font-semibold">Morocco</th>
@@ -142,7 +148,12 @@ function WhyMadagascarPage() {
               <tbody className="divide-y divide-line text-foreground">
                 <tr>
                   <td className="px-4 py-3.5 font-medium">Time zone vs Europe</td>
-                  <td className="px-4 py-3.5">UTC+3 — 1–2 h ahead of Central Europe</td>
+                  <td className="border-x-2 border-accent/50 bg-accent/10 px-4 py-3.5 font-semibold">
+                    <span className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-accent" aria-hidden />
+                      <span>UTC+3 — 1–2 h ahead of Central Europe</span>
+                    </span>
+                  </td>
                   <td className="px-4 py-3.5">UTC+5:30</td>
                   <td className="px-4 py-3.5">UTC+8</td>
                   <td className="px-4 py-3.5">UTC+1</td>
@@ -150,7 +161,12 @@ function WhyMadagascarPage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3.5 font-medium">French-language talent</td>
-                  <td className="px-4 py-3.5">Widely spoken, administrative language</td>
+                  <td className="border-x-2 border-accent/50 bg-accent/10 px-4 py-3.5 font-semibold">
+                    <span className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-accent" aria-hidden />
+                      <span>Widely spoken, administrative language</span>
+                    </span>
+                  </td>
                   <td className="px-4 py-3.5">Limited</td>
                   <td className="px-4 py-3.5">Limited</td>
                   <td className="px-4 py-3.5">Widely spoken</td>
@@ -158,7 +174,12 @@ function WhyMadagascarPage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3.5 font-medium">English-language talent</td>
-                  <td className="px-4 py-3.5">Growing</td>
+                  <td className="border-x-2 border-accent/50 bg-accent/10 px-4 py-3.5 font-semibold">
+                    <span className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-accent" aria-hidden />
+                      <span>Growing</span>
+                    </span>
+                  </td>
                   <td className="px-4 py-3.5">Extensive</td>
                   <td className="px-4 py-3.5">Extensive</td>
                   <td className="px-4 py-3.5">Moderate</td>
@@ -166,7 +187,12 @@ function WhyMadagascarPage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3.5 font-medium">Operating cost</td>
-                  <td className="px-4 py-3.5">Very competitive</td>
+                  <td className="border-x-2 border-accent/50 bg-accent/10 px-4 py-3.5 font-semibold">
+                    <span className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-accent" aria-hidden />
+                      <span>Very competitive</span>
+                    </span>
+                  </td>
                   <td className="px-4 py-3.5">Very competitive</td>
                   <td className="px-4 py-3.5">Very competitive</td>
                   <td className="px-4 py-3.5">Moderate</td>
@@ -174,7 +200,12 @@ function WhyMadagascarPage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3.5 font-medium">Best fit</td>
-                  <td className="px-4 py-3.5">Francophone & European-hour operations</td>
+                  <td className="border-x-2 border-accent/50 bg-accent/10 px-4 py-3.5 font-semibold">
+                    <span className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-accent" aria-hidden />
+                      <span>Francophone & European-hour operations</span>
+                    </span>
+                  </td>
                   <td className="px-4 py-3.5">Large-scale English operations</td>
                   <td className="px-4 py-3.5">Large-scale English operations</td>
                   <td className="px-4 py-3.5">Francophone nearshore</td>

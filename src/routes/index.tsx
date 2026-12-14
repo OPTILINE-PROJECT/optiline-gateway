@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PhotoBanner, PhotoDuo } from "@/components/PhotoGallery";
 import heroEuro from "@/assets/hero-euro.jpg";
 import worldNetworkMap from "@/assets/world-network-map.jpg";
+import { PartnerEcosystem } from "@/components/PartnerEcosystem";
 import { useLanguage } from "@/i18n/language";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -394,6 +395,8 @@ function Index() {
             ))}
           </div>
         </section>
+
+        <PartnerEcosystem />
 
         <PhotoBanner k="teamMeeting" caption="Your dedicated team, managed locally" />
         {/* WHY OPTILINE */}

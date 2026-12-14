@@ -107,6 +107,8 @@ const flags: Record<string, React.ReactNode> = {
   "WF": (<><rect width="10" height="20" fill="#0055A4" /><rect x="10" width="10" height="20" fill="#fff" /><rect x="20" width="10" height="20" fill="#EF4135" /></>),
   "EH": (<><rect width="30" height="20" fill="#000" /><rect y="6.67" width="30" height="6.66" fill="#fff" /><rect y="13.33" width="30" height="6.67" fill="#007A3D" /><path d="M0 0 10 10 0 20Z" fill="#CE1126" /><circle cx="18" cy="10" r="2.8" fill="#CE1126" /><circle cx="19" cy="9.5" r="2.4" fill="#fff" /><path d="M0-1 .224-.309 .951-.309 .363.118 .588.809 0 .382 -.588.809 -.363.118 -.951-.309 -.224-.309Z" fill="#CE1126" transform="translate(20 10) scale(1.5)" /></>),
   "YE": (<><rect width="30" height="20" fill="#CE1126" /><rect y="6.667" width="30" height="6.667" fill="#fff" /><rect y="13.333" width="30" height="6.667" fill="#000" /></>),
+  "SK": (<><rect width="30" height="20" fill="#fff" /><rect y="6.667" width="30" height="6.667" fill="#0B4EA2" /><rect y="13.333" width="30" height="6.667" fill="#EE1C25" /><path d="M5.5 5h7v6.2c0 2.3-1.6 3.6-3.5 4.3-1.9-.7-3.5-2-3.5-4.3Z" fill="#EE1C25" stroke="#fff" strokeWidth=".7" /><path d="M8.5 6.6h1v1.6h1.5v1H9.5v1h2v1h-2v1.6h-1v-1.6h-2v-1h2v-1H7v-1h1.5Z" fill="#fff" /></>),
+  "EE": (<><rect width="30" height="6.667" fill="#0072CE" /><rect y="6.667" width="30" height="6.667" fill="#000" /><rect y="13.333" width="30" height="6.667" fill="#fff" /></>),
 };
 
 export function CountryFlag({ code, ...props }: { code: string } & SVGProps<SVGSVGElement>) {

@@ -16,6 +16,7 @@
 - Run lead server-handler unit tests with vitest.leads.config.ts to avoid the framework RPC transform while testing notification outcomes.
 - Keep country-language choices and static flag drawings separate from LanguageSwitcher; only expose supported translations and persist the selected pair as a browser-local presentation preference.
 - Keep text direction in the shared language-direction helper so the document and native language labels consistently support every RTL language.
-- Use shared FormActions for the single consent checkbox and submit control on each lead form; offset it by the measured cookie banner to keep both controls unobscured.
+- Use shared FormActions for the single consent checkbox and submit control on each lead form; offset it by the measured cookie banner to keep both controls unobscured; pass `inline` on a compact single-screen form (request-information) so the controls sit directly under the fields.
+- Homepage partner and tool listings come from src/lib/ecosystem.ts and render through PartnerEcosystem; logos are static CDN asset pointers in src/assets/partners. Why: no runtime third-party logo requests, one place to edit brands.
 - Resolve automatic country-language defaults from coarse request country metadata and browser languages; explicit browser-local selections always take precedence, with no external geolocation service or retained IP.
 - Security headers (HSTS, CSP report-only, nosniff, referrer, permissions, frame, COOP) live in the request middleware in src/start.ts; CSP violations are collected by /api/csp-report before switching CSP_REPORT_ONLY to false. Why: one enforced policy for every response, with a report phase to avoid breaking legitimate assets.
