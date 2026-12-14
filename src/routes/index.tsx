@@ -343,25 +343,10 @@ function Index() {
           </div>
         </section>
 
-        {/* WHY OPTILINE */}
-        <section className="section-wash-blue py-10 md:py-10">
-          <SectionHeading
-            eyebrow="(b) — Why Optiline Mada"
-            title="Everything You Need to Build Your Team in Madagascar"
-            className="mb-12"
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {advantages.map((a) => (
-              <FeatureCard key={a.title} title={a.title} text={a.text} tone={a.tone} />
-            ))}
-          </div>
-        </section>
-
-        <PhotoBanner k="teamMeeting" caption="Your dedicated team, managed locally" />
         {/* SOLUTIONS */}
-        <section className="py-16 md:py-1">
+        <section className="py-10 md:py-10">
           <SectionHeading
-            eyebrow="(c) — Our solutions"
+            eyebrow="(b) — Our solutions"
             title="Flexible Outsourcing Solutions"
             className="mb-12"
           />
@@ -406,6 +391,21 @@ function Index() {
                   </Link>
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <PhotoBanner k="teamMeeting" caption="Your dedicated team, managed locally" />
+        {/* WHY OPTILINE */}
+        <section className="section-wash-blue py-10 md:py-10">
+          <SectionHeading
+            eyebrow="(c) — Why Optiline Mada"
+            title="Everything You Need to Build Your Team in Madagascar"
+            className="mb-12"
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {advantages.map((a) => (
+              <FeatureCard key={a.title} title={a.title} text={a.text} tone={a.tone} />
             ))}
           </div>
         </section>
@@ -846,7 +846,7 @@ function KeyFigures() {
   return (
     <div
       ref={ref}
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 shadow-elevate lg:grid-cols-4"
+      className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-white/10 shadow-elevate sm:grid-cols-3"
     >
       {infrastructureStats.map((s) => {
         const { prefix, number, suffix } = parseValue(s.value);
@@ -877,6 +877,7 @@ function TrustStats() {
       {stats.map((s, i) => {
         const { prefix, number, suffix } = parseValue(s.value);
         const featured = i === 0;
+        const wide = featured || number === null;
 
         return (
           <div
@@ -884,7 +885,7 @@ function TrustStats() {
             className={`relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-elevate ${
               featured
                 ? "col-span-2 border-transparent bg-blue text-white sm:p-8"
-                : "border-line bg-card text-foreground"
+                : `${wide ? "col-span-2 " : ""}border-line bg-card text-foreground`
             }`}
           >
             {prefix && (
@@ -904,7 +905,7 @@ function TrustStats() {
                   <span className="text-[0.5em] font-semibold opacity-80">{suffix}</span>
                 </>
               ) : (
-                <span className="text-[0.6em]">{suffix}</span>
+                <span className="block text-[0.52em] leading-snug">{suffix}</span>
               )}
             </p>
 

@@ -44,18 +44,16 @@ export const site = {
 /** Statistics — provided by Optiline Mada. */
 export const stats: { label: string; value: string }[] = [
   { label: "International Experience", value: "25+ years" },
-  { label: "Professionals Capacity", value: "6,000+" },
-  { label: "Scalable Workstations", value: "3,000" },
-  { label: "10 Languages", value: "FR · EN · MG" },
+  { label: "Scalable Workstations", value: "300" },
   { label: "Industries Served", value: "10+" },
+  { label: "10 Languages", value: "FR · EN · MG · ES · DE · IT · PT · NL · AR · HE" },
 ];
 
 /** Infrastructure figures — placeholders until confirmed. */
 export const infrastructureStats: { label: string; value: string }[] = [
   { label: "Dual-Fiber Internet Speed", value: "Up to 10 Gbps" },
-  { label: "Scalable Workstations", value: "3,000" },
+  { label: "Scalable Workstations", value: "300" },
   { label: "Operations Coverage", value: "24/7" },
-  { label: "Agents Capacity (2 shifts)", value: "6,000+" },
 ];
 
 /** Office addresses confirmed by Optiline; keep postal addresses untranslated. */

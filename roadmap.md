@@ -1,13 +1,8 @@
-# Tasks
-- [x] Keep consent and submission visible on the first screen of all four forms.
-- [x] Audit all content pages on mobile and correct layout issues.
-- [x] Detect first-visit country/language while preserving explicit choices; test default selection.
-- [x] Translate the entire site into Hebrew, add Israel to the language menu, and verify right-to-left pages and saved selection.
-- [x] Verify all four website forms email contact@optiline-mada.com and accurately report send failures.
-- [x] Correct requested copy and translate partner/service captions in all eight languages.
-- [x] Remove certification placeholder and arrows beneath office addresses.
-- [x] Add first-visit granular cookie choices and editable preferences on the cookie page; verify consent flows.
-- [x] Integrate confirmed office addresses and the Careline-style map into Contact.
-- [x] Record HARKIOLAKIS as the correct manager surname; no existing manager name was found to replace.- [x] Hardening brief: security headers (CSP report-only + /api/csp-report), honeypot, /api/health, law 2014-038 in privacy policy, AI-friendly robots.txt, enriched llms.txt, 5 new pages (pricing, security-compliance, infrastructure, how-it-works, case-studies), comparison table, ProfessionalService JSON-LD, 3-step quote form with draft, README security+TODO sections, translations in 8 languages.
-- [x] Vérifier les traductions de toutes les pages
-- [x] Photos des 3 services sur la page Tarifs
+# Roadmap
+
+- [x] Remplacer 3,000 par 300 postes de travail évolutifs (accueil, Infrastructure, traductions, llms.txt)
+- [x] Supprimer la capacité d'accueil (6,000+) et ajuster les grilles
+- [x] Lister les 10 langues sur la carte « 10 langues »
+- [x] Placer le bloc « Solutions d’externalisation flexibles » au-dessus du bloc « Tout ce qu’il vous faut pour constituer votre équipe à Madagascar »
+- [x] Vérifier le rendu desktop et mobile en direct + build OK
+- [x] Appliquer la mise à jour de routine des paquets

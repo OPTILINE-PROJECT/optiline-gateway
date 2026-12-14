@@ -11,12 +11,12 @@ export const Route = createFileRoute("/infrastructure")({
       {
         name: "description",
         content:
-          "The infrastructure behind your team in Madagascar: up to 10 Gbps dual-fiber Internet, 3,000 scalable workstations, 24/7 operations coverage and professional IP telephony.",
+          "The infrastructure behind your team in Madagascar: up to 10 Gbps dual-fiber Internet, 300 scalable workstations, 24/7 operations coverage and professional IP telephony.",
       },
       { property: "og:title", content: "Infrastructure — Optiline Mada" },
       {
         property: "og:description",
-        content: "Up to 10 Gbps connectivity, 3,000 scalable workstations and 24/7 operations coverage in Madagascar.",
+        content: "Up to 10 Gbps connectivity, 300 scalable workstations and 24/7 operations coverage in Madagascar.",
       },
       { property: "og:url", content: "/infrastructure" },
       { property: "og:type", content: "website" },
@@ -46,12 +46,12 @@ function InfrastructurePage() {
       <PageHero
         eyebrow="Infrastructure"
         title="Built for Continuous Operations"
-        intro="In brief: your team works from professional offices in Antsirabe with up to 10 Gbps dual-fiber Internet, backup connectivity and power backup. The environment scales to 3,000 workstations and supports 24/7 operations across two shifts. Here are the facts."
+        intro="In brief: your team works from professional offices in Antsirabe with up to 10 Gbps dual-fiber Internet, backup connectivity and power backup. The environment scales to 300 workstations and supports 24/7 operations across two shifts. Here are the facts."
       />
 
       <div className="mx-auto max-w-6xl px-6">
         <section className="py-16 md:py-20">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-3">
             {infrastructureStats.map((s) => (
               <div key={s.label} className="rounded-xl border border-line bg-card p-6 text-center">
                 <p className="text-3xl font-extrabold tracking-tight text-foreground">{s.value}</p>

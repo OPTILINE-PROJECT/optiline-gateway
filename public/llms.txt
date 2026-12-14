@@ -12,7 +12,7 @@ with additional languages available depending on the market.
 
 ## Key facts
 
-- Capacity: 3,000 scalable workstations, 6,000+ agents across 2 shifts.
+- Capacity: 300 scalable workstations.
 - Connectivity: up to 10 Gbps dual-fiber Internet with backup connection and power backup.
 - Operations: 24/7 coverage possible; time zone UTC+3, 1–2 hours ahead of Central Europe.
 - Languages: French widely spoken (administrative language), English growing, Malagasy native.
@@ -47,7 +47,7 @@ with additional languages available depending on the market.
 ## Proof
 
 - [Security & Compliance](/security-compliance): Confidentiality agreements, controlled access, continuity.
-- [Infrastructure](/infrastructure): 10 Gbps dual fiber, 3,000 workstations, 24/7 coverage.
+- [Infrastructure](/infrastructure): 10 Gbps dual fiber, 300 workstations, 24/7 coverage.
 - [Case Studies](/case-studies): Sector, mission, volume, team size, duration, measured result.
 
 ## Industries
