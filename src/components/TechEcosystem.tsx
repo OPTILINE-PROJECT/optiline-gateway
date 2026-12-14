@@ -83,7 +83,7 @@ function Counter({ value, label }: { value: number; label: string }) {
         data-testid="eco-counter"
         className="bg-linear-to-r from-blue to-accent bg-clip-text font-mono text-[clamp(2.4rem,6vw,3.6rem)] font-extrabold leading-none tracking-tight text-transparent tabular-nums"
       >
-        {shown}
+        +{shown}
       </p>
       <p className="mt-2 text-[13.5px] font-semibold leading-snug text-foreground">{label}</p>
     </div>
@@ -249,7 +249,6 @@ export function TechEcosystem() {
           title="The world's leading business management and customer relationship solutions"
           subtitle="Your business tools, our technology expertise."
           brands={crmErpReferences}
-          reverse
           playing={playing}
         />
         <LogoMarquee
